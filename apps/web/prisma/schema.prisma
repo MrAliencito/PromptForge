@@ -1,0 +1,338 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum MembershipRole {
+  OWNER
+  EDITOR
+  VIEWER
+}
+
+enum SessionMode {
+  AUTHENTICATED
+  GUEST
+}
+
+enum RunStatus {
+  SUCCESS
+  ERROR
+}
+
+enum EvalStatus {
+  COMPLETED
+  PARTIAL
+  FAILED
+}
+
+model User {
+  id                  String               @id @default(cuid())
+  name                String
+  username            String               @unique
+  email               String               @unique
+  passwordHash        String?
+  bio                 String               @default("")
+  headline            String               @default("")
+  role                UserRole             @default(USER)
+  completedOnboarding Boolean              @default(false)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  ownedWorkspaces     Workspace[]          @relation("WorkspaceOwner")
+  memberships         WorkspaceMember[]
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
+  promptFavorites     PromptFavorite[]
+  prompts             Prompt[]             @relation("PromptAuthor")
+  promptVersions      PromptVersion[]      @relation("PromptVersionAuthor")
+  datasets            Dataset[]            @relation("DatasetAuthor")
+  runs                Run[]                @relation("RunAuthor")
+  evalRuns            EvalRun[]            @relation("EvalRunAuthor")
+  shareSnapshots      ShareSnapshot[]      @relation("ShareSnapshotAuthor")
+  activities          ActivityEvent[]
+  reports             Report[]
+}
+
+model Session {
+  id         String      @id @default(cuid())
+  tokenHash  String      @unique
+  mode       SessionMode @default(AUTHENTICATED)
+  readOnly   Boolean     @default(false)
+  expiresAt  DateTime
+  createdAt  DateTime    @default(now())
+  userId     String
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Workspace {
+  id             String           @id @default(cuid())
+  name           String
+  slug           String           @unique
+  description    String
+  accent         String
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  ownerId        String
+  owner          User             @relation("WorkspaceOwner", fields: [ownerId], references: [id])
+  memberships    WorkspaceMember[]
+  projects       Project[]
+  collections    Collection[]
+  prompts        Prompt[]
+  datasets       Dataset[]
+  runs           Run[]
+  evalRuns       EvalRun[]
+  activities     ActivityEvent[]
+  shareSnapshots ShareSnapshot[]
+}
+
+model WorkspaceMember {
+  id          String         @id @default(cuid())
+  role        MembershipRole @default(EDITOR)
+  createdAt   DateTime       @default(now())
+  workspaceId String
+  userId      String
+  workspace   Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+}
+
+model Project {
+  id          String       @id @default(cuid())
+  name        String
+  slug        String
+  description String
+  color       String
+  icon        String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  workspaceId String
+  workspace   Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  prompts     Prompt[]
+  collections Collection[]
+  runs        Run[]
+
+  @@unique([workspaceId, slug])
+}
+
+model Collection {
+  id          String    @id @default(cuid())
+  name        String
+  description String
+  icon        String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  workspaceId String
+  projectId   String?
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project     Project?  @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  prompts     Prompt[]
+}
+
+model Prompt {
+  id            String           @id @default(cuid())
+  title         String
+  slug          String
+  summary       String
+  systemPrompt  String           @default("")
+  userPrompt    String
+  tags          String           @default("")
+  parametersJson String          @default("{}")
+  isPublic      Boolean          @default(false)
+  isPinned      Boolean          @default(false)
+  isHidden      Boolean          @default(false)
+  reportCount   Int              @default(0)
+  latestVersion Int              @default(1)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  workspaceId   String
+  projectId     String?
+  collectionId  String?
+  createdById   String
+  workspace     Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project       Project?         @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  collection    Collection?      @relation(fields: [collectionId], references: [id], onDelete: SetNull)
+  createdBy     User             @relation("PromptAuthor", fields: [createdById], references: [id], onDelete: Cascade)
+  versions      PromptVersion[]
+  runs          Run[]
+  evalRuns      EvalRun[]
+  favorites     PromptFavorite[]
+  shareSnapshots ShareSnapshot[]
+  reports       Report[]
+
+  @@unique([workspaceId, slug])
+}
+
+model PromptVersion {
+  id             String   @id @default(cuid())
+  version        Int
+  title          String
+  systemPrompt   String   @default("")
+  userPrompt     String
+  parametersJson String   @default("{}")
+  changeNote     String
+  createdAt      DateTime @default(now())
+  promptId       String
+  createdById    String
+  prompt         Prompt   @relation(fields: [promptId], references: [id], onDelete: Cascade)
+  createdBy      User     @relation("PromptVersionAuthor", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@unique([promptId, version])
+}
+
+model PromptFavorite {
+  userId   String
+  promptId String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prompt   Prompt @relation(fields: [promptId], references: [id], onDelete: Cascade)
+
+  @@id([userId, promptId])
+}
+
+model Run {
+  id             String    @id @default(cuid())
+  provider       String
+  model          String
+  systemPrompt   String    @default("")
+  userPrompt     String
+  output         String
+  inputPreview   String
+  parametersJson String    @default("{}")
+  variablesJson  String    @default("{}")
+  status         RunStatus @default(SUCCESS)
+  latencyMs      Int
+  tokens         Int       @default(0)
+  costUsd        Float     @default(0)
+  createdAt      DateTime  @default(now())
+  workspaceId    String
+  promptId       String?
+  projectId      String?
+  createdById    String
+  workspace      Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  prompt         Prompt?   @relation(fields: [promptId], references: [id], onDelete: SetNull)
+  project        Project?  @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  createdBy      User      @relation("RunAuthor", fields: [createdById], references: [id], onDelete: Cascade)
+}
+
+model Dataset {
+  id          String       @id @default(cuid())
+  name        String
+  slug        String
+  description String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  workspaceId String
+  createdById String
+  workspace   Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdBy   User         @relation("DatasetAuthor", fields: [createdById], references: [id], onDelete: Cascade)
+  rows        DatasetRow[]
+  evalRuns    EvalRun[]
+
+  @@unique([workspaceId, slug])
+}
+
+model DatasetRow {
+  id             String       @id @default(cuid())
+  label          String
+  input          String
+  expectedOutput String       @default("")
+  notes          String       @default("")
+  createdAt      DateTime     @default(now())
+  datasetId      String
+  dataset        Dataset      @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  evalResults    EvalResult[]
+}
+
+model EvalRun {
+  id           String      @id @default(cuid())
+  provider     String
+  model        String
+  temperature  Float
+  maxTokens    Int
+  status       EvalStatus  @default(COMPLETED)
+  averageScore Float?
+  createdAt    DateTime    @default(now())
+  workspaceId  String
+  datasetId    String
+  promptId     String
+  createdById  String
+  workspace    Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  dataset      Dataset     @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  prompt       Prompt      @relation(fields: [promptId], references: [id], onDelete: Cascade)
+  createdBy    User        @relation("EvalRunAuthor", fields: [createdById], references: [id], onDelete: Cascade)
+  results      EvalResult[]
+}
+
+model EvalResult {
+  id           String     @id @default(cuid())
+  inputSnapshot String
+  output       String
+  score        Int?
+  notes        String     @default("")
+  tokens       Int        @default(0)
+  costUsd      Float      @default(0)
+  evalRunId    String
+  datasetRowId String
+  evalRun      EvalRun    @relation(fields: [evalRunId], references: [id], onDelete: Cascade)
+  datasetRow   DatasetRow @relation(fields: [datasetRowId], references: [id], onDelete: Cascade)
+}
+
+model ShareSnapshot {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  summary     String
+  excerpt     String
+  provider    String
+  model       String
+  isListed    Boolean   @default(true)
+  views       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  workspaceId String
+  promptId    String
+  createdById String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  prompt      Prompt    @relation(fields: [promptId], references: [id], onDelete: Cascade)
+  createdBy   User      @relation("ShareSnapshotAuthor", fields: [createdById], references: [id], onDelete: Cascade)
+}
+
+model ActivityEvent {
+  id         String    @id @default(cuid())
+  kind       String
+  message    String
+  meta       String    @default("{}")
+  createdAt  DateTime  @default(now())
+  workspaceId String?
+  userId     String?
+  workspace  Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  user       User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model Report {
+  id         String    @id @default(cuid())
+  reason     String
+  resolvedAt DateTime?
+  createdAt  DateTime  @default(now())
+  promptId   String
+  userId     String?
+  prompt     Prompt    @relation(fields: [promptId], references: [id], onDelete: Cascade)
+  user       User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+}

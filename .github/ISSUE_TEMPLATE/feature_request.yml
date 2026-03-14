@@ -1,0 +1,30 @@
+name: Solicitud de feature
+description: Propón una mejora de producto o de experiencia para desarrolladores
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema u oportunidad
+      description: Qué flujo está bloqueado o qué capacidad falta.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solución propuesta
+      description: Describe la feature, API o mejora de UX que te gustaría ver.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Opcional.
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impacto esperado
+      description: Cómo mejoraría el producto, la mantenibilidad o la experiencia open source.

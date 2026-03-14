@@ -1,0 +1,52 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="110" y1="48" x2="1112" y2="590" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07101F"/>
+      <stop offset="0.5" stop-color="#071425"/>
+      <stop offset="1" stop-color="#150A22"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="156" y1="118" x2="1072" y2="522" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset="0.56" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" rx="32" fill="#040816"/>
+  <circle cx="208" cy="120" r="132" fill="#22D3EE" fill-opacity="0.16"/>
+  <circle cx="1128" cy="556" r="172" fill="#F472B6" fill-opacity="0.14"/>
+  <rect x="28" y="28" width="1224" height="584" rx="28" fill="url(#bg)" stroke="url(#accent)" stroke-opacity="0.28" stroke-width="2"/>
+  <rect x="76" y="76" width="68" height="68" rx="20" fill="#0F1B31" stroke="url(#accent)" stroke-opacity="0.5"/>
+  <path d="M96 124V94H113.5C123.57 94 130 99.7318 130 108.5C130 117.268 123.57 123 113.5 123H104V130H96V124ZM104 117H112.5C117.881 117 121.5 113.999 121.5 108.5C121.5 103.001 117.881 100 112.5 100H104V117Z" fill="white"/>
+  <path d="M108 130L122 94H130L116 130H108Z" fill="url(#accent)"/>
+  <text x="168" y="118" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="26" letter-spacing="0.36em">PROMPTFORGE</text>
+  <text x="76" y="228" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="700">Diseña, compara y evalúa prompts</text>
+  <text x="76" y="304" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="700">en un workspace open source premium</text>
+  <text x="76" y="362" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="26">
+    Versionado, playground side-by-side, evals, gallery pública y modo demo local.
+  </text>
+  <g>
+    <rect x="76" y="422" width="206" height="54" rx="18" fill="#0F1C32" stroke="#38BDF8" stroke-opacity="0.42"/>
+    <text x="104" y="457" fill="#E0F2FE" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">Español primero</text>
+    <rect x="300" y="422" width="228" height="54" rx="18" fill="#1A1024" stroke="#F472B6" stroke-opacity="0.34"/>
+    <text x="328" y="457" fill="#FCE7F3" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">GitHub-ready OSS</text>
+  </g>
+  <g>
+    <rect x="816" y="120" width="360" height="178" rx="24" fill="#091325" stroke="url(#accent)" stroke-opacity="0.22"/>
+    <text x="846" y="164" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">Playground</text>
+    <rect x="846" y="192" width="132" height="12" rx="6" fill="#16314E"/>
+    <rect x="846" y="220" width="156" height="12" rx="6" fill="#16314E"/>
+    <rect x="846" y="248" width="110" height="12" rx="6" fill="#16314E"/>
+    <rect x="1024" y="192" width="122" height="12" rx="6" fill="#30172F"/>
+    <rect x="1024" y="220" width="102" height="12" rx="6" fill="#30172F"/>
+    <rect x="1024" y="248" width="136" height="12" rx="6" fill="#30172F"/>
+    <text x="846" y="284" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="18">Comparación entre modelos</text>
+  </g>
+  <g>
+    <rect x="846" y="332" width="330" height="186" rx="24" fill="#0D1527" stroke="url(#accent)" stroke-opacity="0.2"/>
+    <text x="876" y="376" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">Evals y métricas</text>
+    <text x="876" y="424" fill="#67E8F9" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700">4.3</text>
+    <text x="956" y="424" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="20">score promedio</text>
+    <rect x="876" y="448" width="236" height="14" rx="7" fill="#17314F"/>
+    <rect x="876" y="476" width="196" height="14" rx="7" fill="#17314F"/>
+  </g>
+</svg>

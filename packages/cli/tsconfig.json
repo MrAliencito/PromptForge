@@ -1,0 +1,15 @@
+{
+  "extends": "@promptforge/config/typescript/library",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@promptforge/core": [
+        "../core/src/index.ts"
+      ],
+      "@promptforge/types": [
+        "../types/src/index.ts"
+      ]
+    }
+  },
+  "include": ["src"]
+}

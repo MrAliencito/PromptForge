@@ -1,0 +1,23 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="28" y1="24" x2="220" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="0.52" stop-color="#071227"/>
+      <stop offset="1" stop-color="#160A22"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="42" y1="38" x2="210" y2="214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset="0.55" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+    <filter id="glow" x="0" y="0" width="256" height="256" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" rx="64" fill="#040816"/>
+  <circle cx="74" cy="64" r="38" fill="#22D3EE" fill-opacity="0.22" filter="url(#glow)"/>
+  <circle cx="194" cy="196" r="44" fill="#F472B6" fill-opacity="0.18" filter="url(#glow)"/>
+  <rect x="18" y="18" width="220" height="220" rx="48" fill="url(#bg)" stroke="url(#stroke)" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M72 176V80H130C163.137 80 184 96.6709 184 124C184 151.329 163.137 168 130 168H98V176H72ZM98 144H127C145.464 144 156 136.097 156 124C156 111.903 145.464 104 127 104H98V144Z" fill="white"/>
+  <path d="M112 176L154 80H184L142 176H112Z" fill="url(#stroke)"/>
+</svg>

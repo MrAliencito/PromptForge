@@ -1,0 +1,60 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="180" y1="72" x2="1340" y2="808" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07101F"/>
+      <stop offset="1" stop-color="#120A22"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="210" y1="156" x2="1260" y2="728" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset="0.55" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" rx="36" fill="#040816"/>
+  <rect x="42" y="42" width="1516" height="816" rx="32" fill="url(#bg)" stroke="url(#accent)" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="76" y="76" width="282" height="748" rx="28" fill="#091224" stroke="#1E293B"/>
+  <text x="110" y="138" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700">PromptForge</text>
+  <text x="110" y="176" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="22">Español · Demo workspace</text>
+  <g fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="22">
+    <text x="110" y="262">Dashboard</text>
+    <text x="110" y="316">Proyectos</text>
+    <text x="110" y="370">Prompts</text>
+    <text x="110" y="424">Playground</text>
+    <text x="110" y="478">Datasets</text>
+    <text x="110" y="532">Runs</text>
+    <text x="110" y="586">Galería</text>
+    <text x="110" y="640">Ajustes</text>
+  </g>
+  <text x="408" y="128" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700">Panel principal</text>
+  <text x="408" y="170" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="24">Workspace vivo con métricas, actividad y señales de uso por modelo.</text>
+  <g>
+    <rect x="408" y="214" width="244" height="132" rx="28" fill="#0A172B"/>
+    <rect x="676" y="214" width="244" height="132" rx="28" fill="#0C182F"/>
+    <rect x="944" y="214" width="244" height="132" rx="28" fill="#12162F"/>
+    <rect x="1212" y="214" width="244" height="132" rx="28" fill="#15102A"/>
+    <text x="438" y="270" fill="#67E8F9" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700">48</text>
+    <text x="438" y="306" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="22">prompts recientes</text>
+    <text x="706" y="270" fill="#C4B5FD" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700">124</text>
+    <text x="706" y="306" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="22">corridas</text>
+    <text x="974" y="270" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700">6</text>
+    <text x="974" y="306" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="22">datasets</text>
+    <text x="1242" y="270" fill="#F9A8D4" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700">14</text>
+    <text x="1242" y="306" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="22">snapshots públicos</text>
+  </g>
+  <rect x="408" y="384" width="660" height="388" rx="30" fill="#091224" stroke="#1E293B"/>
+  <text x="444" y="438" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600">Actividad reciente</text>
+  <rect x="444" y="468" width="588" height="78" rx="22" fill="#0D172B"/>
+  <rect x="444" y="562" width="588" height="78" rx="22" fill="#0D172B"/>
+  <rect x="444" y="656" width="588" height="78" rx="22" fill="#0D172B"/>
+  <text x="474" y="512" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="22">Concierge de recuperación publicó una nueva versión.</text>
+  <text x="474" y="606" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="22">Benchmark de soporte terminó con score promedio 4.3.</text>
+  <text x="474" y="700" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="22">Motor narrativo completó una corrida compatible con GPT.</text>
+  <rect x="1096" y="384" width="360" height="388" rx="30" fill="#0B1426" stroke="#1E293B"/>
+  <text x="1132" y="438" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600">Uso por modelo</text>
+  <rect x="1132" y="484" width="70" height="212" rx="24" fill="#122C47"/>
+  <rect x="1222" y="530" width="70" height="166" rx="24" fill="#1E3654"/>
+  <rect x="1312" y="570" width="70" height="126" rx="24" fill="#312040"/>
+  <text x="1128" y="734" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="18">mock</text>
+  <text x="1210" y="734" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="18">gpt-4o-mini</text>
+  <text x="1322" y="734" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="18">llama3.2</text>
+</svg>

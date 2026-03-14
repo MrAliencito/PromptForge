@@ -1,0 +1,70 @@
+{
+  "name": "promptforge",
+  "version": "0.1.0",
+  "description": "Spanish-first open source workspace to design, version, compare and evaluate prompts.",
+  "author": "MrAliencito",
+  "license": "MIT",
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MrAliencito/PromptForge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MrAliencito/PromptForge/issues"
+  },
+  "homepage": "https://github.com/MrAliencito/PromptForge#readme",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @promptforge/web",
+    "start": "npm run start --workspace @promptforge/web",
+    "build": "npm run build --workspace @promptforge/types && npm run build --workspace @promptforge/core && npm run build --workspace @promptforge/ui && npm run build --workspace @promptforge/cli && npm run build --workspace @promptforge/web",
+    "lint": "eslint . --max-warnings=0",
+    "format": "eslint . --fix",
+    "typecheck": "npm run typecheck --workspace @promptforge/types && npm run typecheck --workspace @promptforge/core && npm run typecheck --workspace @promptforge/ui && npm run typecheck --workspace @promptforge/cli && npm run typecheck --workspace @promptforge/web",
+    "test": "vitest run --config vitest.config.ts",
+    "test:e2e": "npm run test:e2e --workspace @promptforge/web",
+    "audit": "npm audit --audit-level=moderate",
+    "db:generate": "npm run prisma:generate --workspace @promptforge/web",
+    "db:push": "npm run prisma:push --workspace @promptforge/web",
+    "db:migrate": "npm run prisma:migrate --workspace @promptforge/web",
+    "db:seed": "npm run db:seed --workspace @promptforge/web",
+    "prepare": "npm run db:generate"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@next/eslint-plugin-next": "^15.5.12",
+    "@playwright/test": "^1.52.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.13.11",
+    "@types/react": "^19.0.12",
+    "@types/react-dom": "^19.0.4",
+    "@vitest/coverage-v8": "^3.1.1",
+    "autoprefixer": "^10.4.20",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.22.0",
+    "eslint-import-resolver-typescript": "^4.3.5",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.0.0",
+    "jsdom": "^26.0.0",
+    "postcss": "^8.5.3",
+    "prisma": "^6.4.1",
+    "tailwindcss": "^3.4.17",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1",
+    "vitest": "^3.1.1"
+  }
+}

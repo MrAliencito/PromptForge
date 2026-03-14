@@ -1,0 +1,39 @@
+{
+  "extends": "@promptforge/config/typescript/nextjs",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "@promptforge/core": [
+        "../../packages/core/src/index.ts"
+      ],
+      "@promptforge/core/*": [
+        "../../packages/core/src/*"
+      ],
+      "@promptforge/types": [
+        "../../packages/types/src/index.ts"
+      ],
+      "@promptforge/types/*": [
+        "../../packages/types/src/*"
+      ],
+      "@promptforge/ui": [
+        "../../packages/ui/src/index.ts"
+      ],
+      "@promptforge/ui/*": [
+        "../../packages/ui/src/*"
+      ]
+    },
+    "jsx": "preserve"
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

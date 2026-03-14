@@ -1,0 +1,7 @@
+{
+  "extends": "@promptforge/config/typescript/library",
+  "compilerOptions": {
+    "baseUrl": "."
+  },
+  "include": ["src"]
+}
