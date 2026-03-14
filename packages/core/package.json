@@ -14,6 +14,6 @@
   },
   "dependencies": {
     "@promptforge/types": "file:../types",
-    "zod": "^3.24.2"
+    "zod": "^4.3.6"
   }
 }
