@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
-    "@prisma/client": "^6.4.1",
+    "@prisma/client": "^7.5.0",
     "@promptforge/core": "file:../../packages/core",
     "@promptforge/types": "file:../../packages/types",
     "@promptforge/ui": "file:../../packages/ui",
